@@ -1,0 +1,22 @@
+Identifier:
+  type: string
+  description: Строковый идентификатор сущности.
+
+IsoDateTime:
+  type: string
+  format: date-time
+  description: Дата и время в ISO 8601.
+
+EmptyObject:
+  type: object
+  additionalProperties: false
+  description: Пустой payload.
+
+UserRef:
+  type: object
+  additionalProperties: false
+  required:
+    - user_id
+  properties:
+    user_id:
+      $ref: "#/Identifier"

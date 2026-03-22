@@ -1,0 +1,256 @@
+asyncapi: 3.0.0
+
+info:
+  title: Main API WebSocket Contract
+  version: 1.0.0
+  description: |
+    Source of truth for the WebSocket surface of this repository.
+
+    `main.yaml` keeps top-level AsyncAPI metadata, channels and operations.
+    Message definitions live in `./events/**`.
+    Reusable payload schemas live in `./shared/**`.
+
+    The runtime implementation uses Socket.IO.
+    Client commands are sent through a generic envelope:
+    `{ event, data }`,
+    while server messages are emitted as named Socket.IO events.
+
+defaultContentType: application/json
+
+servers:
+  local:
+    host: localhost:3000
+    pathname: /
+    protocol: ws
+    description: |
+      Local Socket.IO gateway.
+      JWT token is passed during Socket.IO handshake in `auth.token`.
+
+channels:
+  chatOpen:
+    address: chat.open
+    messages:
+      openChat:
+        $ref: "./events/chat.yaml#/openChat"
+
+  getChats:
+    address: chat.get_chats
+    messages:
+      getChats:
+        $ref: "./events/chat.yaml#/getChats"
+
+  chatsList:
+    address: chats-list
+    messages:
+      chatsList:
+        $ref: "./events/chat.yaml#/chatsList"
+
+  chatOpened:
+    address: chat-opened
+    messages:
+      chatOpened:
+        $ref: "./events/chat.yaml#/chatOpened"
+
+  chatTyping:
+    address: chat.typing
+    messages:
+      chatTypingCommand:
+        $ref: "./events/chat.yaml#/chatTypingCommand"
+      chatTypingEvent:
+        $ref: "./events/chat.yaml#/chatTypingEvent"
+
+  getMessages:
+    address: chat.get_messages
+    messages:
+      getMessages:
+        $ref: "./events/message.yaml#/getMessages"
+
+  chatMessages:
+    address: chat.messages
+    messages:
+      chatMessages:
+        $ref: "./events/message.yaml#/chatMessages"
+
+  sendMessage:
+    address: chat.send
+    messages:
+      sendMessage:
+        $ref: "./events/message.yaml#/sendMessage"
+
+  newMessage:
+    address: new-message
+    messages:
+      newMessage:
+        $ref: "./events/message.yaml#/newMessage"
+
+  newMessageNotification:
+    address: notification.new_message
+    messages:
+      newMessageNotification:
+        $ref: "./events/notification.yaml#/newMessageNotification"
+
+  getChatPresence:
+    address: user.presence.get
+    messages:
+      getChatPresence:
+        $ref: "./events/presence.yaml#/getChatPresence"
+
+  presenceSnapshot:
+    address: user.presence.snapshot
+    messages:
+      presenceSnapshot:
+        $ref: "./events/presence.yaml#/presenceSnapshot"
+
+  presenceUpdated:
+    address: user.presence.updated
+    messages:
+      presenceUpdated:
+        $ref: "./events/presence.yaml#/presenceUpdated"
+
+  webrtcSignal:
+    address: webrtc.signal
+    messages:
+      webrtcSignal:
+        $ref: "./events/webrtc.yaml#/webrtcSignal"
+
+  webrtc:
+    address: webrtc
+    messages:
+      webrtcEvent:
+        $ref: "./events/webrtc.yaml#/webrtcEvent"
+
+  chatError:
+    address: chat-error
+    messages:
+      chatError:
+        $ref: "./events/error.yaml#/chatError"
+
+operations:
+  sendChatOpen:
+    action: send
+    channel:
+      $ref: "#/channels/chatOpen"
+    messages:
+      - $ref: "./events/chat.yaml#/openChat"
+
+  receiveChatOpened:
+    action: receive
+    channel:
+      $ref: "#/channels/chatOpened"
+    messages:
+      - $ref: "./events/chat.yaml#/chatOpened"
+
+  sendGetChats:
+    action: send
+    channel:
+      $ref: "#/channels/getChats"
+    messages:
+      - $ref: "./events/chat.yaml#/getChats"
+
+  receiveChatsList:
+    action: receive
+    channel:
+      $ref: "#/channels/chatsList"
+    messages:
+      - $ref: "./events/chat.yaml#/chatsList"
+
+  sendGetMessages:
+    action: send
+    channel:
+      $ref: "#/channels/getMessages"
+    messages:
+      - $ref: "./events/chat.yaml#/getMessages"
+
+  receiveChatMessages:
+    action: receive
+    channel:
+      $ref: "#/channels/chatMessages"
+    messages:
+      - $ref: "./events/chat.yaml#/chatMessages"
+
+  sendMessageToChat:
+    action: send
+    channel:
+      $ref: "#/channels/sendMessage"
+    messages:
+      - $ref: "./events/chat.yaml#/sendMessage"
+
+  receiveNewMessage:
+    action: receive
+    channel:
+      $ref: "#/channels/newMessage"
+    messages:
+      - $ref: "./events/chat.yaml#/newMessage"
+
+  receiveNewMessageNotification:
+    action: receive
+    channel:
+      $ref: "#/channels/newMessageNotification"
+    messages:
+      - $ref: "./events/chat.yaml#/newMessageNotification"
+
+  sendTyping:
+    action: send
+    channel:
+      $ref: "#/channels/chatTyping"
+    messages:
+      - $ref: "./events/chat.yaml#/chatTypingCommand"
+
+  receiveTyping:
+    action: receive
+    channel:
+      $ref: "#/channels/chatTyping"
+    messages:
+      - $ref: "./events/chat.yaml#/chatTypingEvent"
+
+  sendGetPresence:
+    action: send
+    channel:
+      $ref: "#/channels/getChatPresence"
+    messages:
+      - $ref: "./events/presence.yaml#/getChatPresence"
+
+  receivePresenceSnapshot:
+    action: receive
+    channel:
+      $ref: "#/channels/presenceSnapshot"
+    messages:
+      - $ref: "./events/presence.yaml#/presenceSnapshot"
+
+  receivePresenceUpdated:
+    action: receive
+    channel:
+      $ref: "#/channels/presenceUpdated"
+    messages:
+      - $ref: "./events/presence.yaml#/presenceUpdated"
+
+  sendWebrtcSignal:
+    action: send
+    channel:
+      $ref: "#/channels/webrtcSignal"
+    messages:
+      - $ref: "./events/webrtc.yaml#/webrtcSignal"
+
+  receiveWebrtcSignal:
+    action: receive
+    channel:
+      $ref: "#/channels/webrtc"
+    messages:
+      - $ref: "./events/webrtc.yaml#/webrtcEvent"
+
+  receiveChatError:
+    action: receive
+    channel:
+      $ref: "#/channels/chatError"
+    messages:
+      - $ref: "./events/error.yaml#/chatError"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        JWT token passed through Socket.IO handshake:
+        `io(url, { auth: { token } })`

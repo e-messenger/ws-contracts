@@ -1,0 +1,48 @@
+openChat:
+  name: openChat
+  title: chat.open
+  summary: Команда открытия или создания приватного чата.
+  contentType: application/json
+  payload:
+    $ref: "../shared/chat.yaml#/OpenChatPayload"
+
+getChats:
+  name: getChats
+  title: chat.get_chats
+  summary: Команда получения списка чатов пользователя.
+  contentType: application/json
+  payload:
+    type: object
+    additionalProperties: false
+
+chatsList:
+  name: chatsList
+  title: chats-list
+  summary: Список чатов пользователя.
+  contentType: application/json
+  payload:
+    $ref: "../shared/chat.yaml#/ChatsListPayload"
+
+chatOpened:
+  name: chatOpened
+  title: chat-opened
+  summary: Сервер сообщает, что чат открыт.
+  contentType: application/json
+  payload:
+    $ref: "../shared/chat.yaml#/ChatOpenedPayload"
+
+chatTypingCommand:
+  name: chatTypingCommand
+  title: chat.typing
+  summary: Команда начала/завершения набора текста.
+  contentType: application/json
+  payload:
+    $ref: "../shared/chat.yaml#/TypingCommandPayload"
+
+chatTypingEvent:
+  name: chatTypingEvent
+  title: chat.typing
+  summary: Серверное событие о наборе текста другим участником.
+  contentType: application/json
+  payload:
+    $ref: "../shared/chat.yaml#/TypingEventPayload"

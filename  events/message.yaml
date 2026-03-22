@@ -1,0 +1,31 @@
+getMessages:
+  name: getMessages
+  title: chat.get_messages
+  summary: Команда загрузки истории сообщений чата.
+  contentType: application/json
+  payload:
+    $ref: "../shared/chat.yaml#/GetMessagesPayload"
+
+chatMessages:
+  name: chatMessages
+  title: chat.messages
+  summary: История сообщений выбранного чата.
+  contentType: application/json
+  payload:
+    $ref: "../shared/message.yaml#/MessageList"
+
+sendMessage:
+  name: sendMessage
+  title: chat.send
+  summary: Команда отправки сообщения в чат.
+  contentType: application/json
+  payload:
+    $ref: "../shared/message.yaml#/SendMessagePayload"
+
+newMessage:
+  name: newMessage
+  title: new-message
+  summary: Новое сообщение в чате.
+  contentType: application/json
+  payload:
+    $ref: "../shared/message.yaml#/MessageNotificationPayload"

@@ -1,0 +1,72 @@
+OpenChatPayload:
+  type: object
+  additionalProperties: false
+  required:
+    - receiver_id
+  properties:
+    receiver_id:
+      type: string
+      description: Идентификатор собеседника.
+
+ChatOpenedPayload:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+    - peer_id
+    - chat_name
+  properties:
+    chat_id:
+      type: string
+    peer_id:
+      type: string
+    chat_name:
+      type: string
+
+ChatSummary:
+  type: object
+  additionalProperties: true
+  description: |
+    Краткая карточка чата.
+    Можно ужесточить позже, когда зафиксируете внешний DTO.
+
+ChatsListPayload:
+  type: array
+  items:
+    $ref: "#/ChatSummary"
+
+GetMessagesPayload:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+  properties:
+    chat_id:
+      type: string
+
+TypingCommandPayload:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+    - is_typing
+  properties:
+    chat_id:
+      type: string
+    is_typing:
+      type: boolean
+
+TypingEventPayload:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+    - user_id
+    - is_typing
+  properties:
+    chat_id:
+      type: string
+    user_id:
+      type: string
+    is_typing:
+      type: boolean

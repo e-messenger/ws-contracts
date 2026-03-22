@@ -1,0 +1,7 @@
+chatError:
+  name: chatError
+  title: chat-error
+  summary: Ошибка обработки socket-команды.
+  contentType: application/json
+  payload:
+    $ref: "../shared/error.yaml#/ChatErrorPayload"

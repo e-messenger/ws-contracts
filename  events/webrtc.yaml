@@ -1,0 +1,15 @@
+webrtcSignal:
+  name: webrtcSignal
+  title: webrtc.signal
+  summary: Команда пересылки WebRTC signaling payload.
+  contentType: application/json
+  payload:
+    $ref: "../shared/webrtc.yaml#/WebrtcSignalPayload"
+
+webrtcEvent:
+  name: webrtcEvent
+  title: webrtc
+  summary: Входящий WebRTC signaling payload.
+  contentType: application/json
+  payload:
+    $ref: "../shared/webrtc.yaml#/WebrtcEventPayload"

@@ -1,0 +1,45 @@
+WebrtcSignalPayload:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+    - target_user_id
+    - kind
+    - signal
+  properties:
+    chat_id:
+      type: string
+    target_user_id:
+      type: string
+    kind:
+      type: string
+      enum:
+        - offer
+        - answer
+        - candidate
+    signal:
+      type: object
+      description: RTCSessionDescriptionInit | RTCIceCandidateInit
+
+WebrtcEventPayload:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+    - from_user_id
+    - kind
+    - signal
+  properties:
+    chat_id:
+      type: string
+    from_user_id:
+      type: string
+    kind:
+      type: string
+      enum:
+        - offer
+        - answer
+        - candidate
+    signal:
+      type: object
+      description: RTCSessionDescriptionInit | RTCIceCandidateInit

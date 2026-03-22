@@ -1,0 +1,7 @@
+newMessageNotification:
+  name: newMessageNotification
+  title: notification.new_message
+  summary: Уведомление о новом сообщении.
+  contentType: application/json
+  payload:
+    $ref: "../shared/message.yaml#/MessageNotificationPayload"

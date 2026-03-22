@@ -1,0 +1,23 @@
+getChatPresence:
+  name: getChatPresence
+  title: user.presence.get
+  summary: Команда запроса presence по чату.
+  contentType: application/json
+  payload:
+    $ref: "../shared/presence.yaml#/GetChatPresencePayload"
+
+presenceSnapshot:
+  name: presenceSnapshot
+  title: user.presence.snapshot
+  summary: Полный snapshot presence участников чата.
+  contentType: application/json
+  payload:
+    $ref: "../shared/presence.yaml#/PresenceSnapshotPayload"
+
+presenceUpdated:
+  name: presenceUpdated
+  title: user.presence.updated
+  summary: Инкрементальное обновление статуса пользователя.
+  contentType: application/json
+  payload:
+    $ref: "../shared/presence.yaml#/PresenceUpdatedPayload"

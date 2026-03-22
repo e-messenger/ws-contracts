@@ -1,0 +1,68 @@
+SendMessagePayload:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+    - content
+  properties:
+    chat_id:
+      type: string
+    content:
+      type: string
+    encrypted:
+      type: boolean
+    iv:
+      type: string
+
+Message:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+    - sender_id
+    - content
+    - created_at
+  properties:
+    message_id:
+      type: string
+    chat_id:
+      type: string
+    sender_id:
+      type: string
+    content:
+      type: string
+    encrypted:
+      type: boolean
+    created_at:
+      type: string
+      format: date-time
+
+MessageList:
+  type: array
+  items:
+    $ref: "#/Message"
+
+MessageNotificationPayload:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+    - message_id
+    - sender_id
+    - content
+    - encrypted
+    - created_at
+  properties:
+    chat_id:
+      type: string
+    message_id:
+      type: string
+    sender_id:
+      type: string
+    content:
+      type: string
+    encrypted:
+      type: boolean
+    created_at:
+      type: string
+      format: date-time

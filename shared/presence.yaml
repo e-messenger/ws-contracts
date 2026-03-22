@@ -1,0 +1,53 @@
+GetChatPresencePayload:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+  properties:
+    chat_id:
+      type: string
+
+PresenceMember:
+  type: object
+  additionalProperties: false
+  required:
+    - user_id
+    - is_online
+  properties:
+    user_id:
+      type: string
+    is_online:
+      type: boolean
+    last_seen_at:
+      type: string
+      format: date-time
+
+PresenceSnapshotPayload:
+  type: object
+  additionalProperties: false
+  required:
+    - chat_id
+    - members
+  properties:
+    chat_id:
+      type: string
+    members:
+      type: array
+      items:
+        $ref: "#/PresenceMember"
+
+PresenceUpdatedPayload:
+  type: object
+  additionalProperties: false
+  required:
+    - user_id
+    - is_online
+    - last_seen_at
+  properties:
+    user_id:
+      type: string
+    is_online:
+      type: boolean
+    last_seen_at:
+      type: string
+      format: date-time
